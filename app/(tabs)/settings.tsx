@@ -3,6 +3,7 @@ import DangerZone from "@/components/DangerZone";
 import Preferences from "@/components/Preferences";
 import ProgressStats from "@/components/ProgressStats";
 import useTheme from "@/hooks/useTheme";
+import { t } from "@/lib/i18n";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { ScrollView, Text, View } from "react-native";
@@ -27,7 +28,7 @@ const SettingsScreen = () => {
             >
               <Ionicons name="settings" size={28} color="#fff" />
             </LinearGradient>
-            <Text style={settingsStyles.title}>Settings</Text>
+            <Text style={settingsStyles.title}>{t("tabs.settings")}</Text>
           </View>
         </View>
 

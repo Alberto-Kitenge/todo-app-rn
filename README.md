@@ -1,85 +1,149 @@
-# Todo App RN
+# Todo App React Native
 
-Application mobile de gestion de tâches (Todo) développée avec React Native, Expo et Convex comme backend temps réel. Supporte les thèmes clair/sombre avec persistance locale.
+> Application mobile de gestion de tâches, temps réel, bilingue (FR/EN), avec thème clair/sombre et déploiement EAS.
+
+[![Expo](https://img.shields.io/badge/Expo-SDK%2054-000020?logo=expo)](https://expo.dev)
+[![React Native](https://img.shields.io/badge/React%20Native-0.81-61DAFB?logo=react)](https://reactnative.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript)](https://www.typescriptlang.org)
+[![Convex](https://img.shields.io/badge/Convex-Backend-FF6B35)](https://convex.dev)
+
+---
 
 ## Fonctionnalités
 
-- **CRUD complet** : Ajouter, modifier, supprimer et cocher des tâches
-- **Backend temps réel** : Synchronisation instantanée via Convex
-- **Thème clair/sombre** : Basculement avec persistance via AsyncStorage
-- **Barre de progression** : Suivi visuel des tâches complétées
-- **Statistiques** : Vue détaillée (total, complétées, actives) dans les paramètres
-- **Zone de danger** : Suppression de toutes les tâches en un clic
-- **UI moderne** : Dégradés (LinearGradient), icônes Ionicons, animations
+| Domaine | Détail |
+|--------|--------|
+| **Tâches** | CRUD complet : ajout, édition, suppression, marquage terminé |
+| **Sync temps réel** | Convex : données à jour sur tous les appareils |
+| **Interface** | Dégradés, icônes Ionicons, barre de progression, statistiques |
+| **Thème** | Clair / sombre avec persistance (AsyncStorage) |
+| **Langues** | Français et anglais (détection appareil, `expo-localization` + `i18n-js`) |
+| **Paramètres** | Stats (total, complétées, actives), préférences, zone de réinitialisation |
+
+---
 
 ## Stack technique
 
-- **Framework** : React Native 0.81 + Expo SDK 54
-- **Langage** : TypeScript (strict)
-- **Routing** : Expo Router (file-based, tabs)
-- **Backend** : Convex (base de données temps réel, queries & mutations)
-- **Thème** : Context API + AsyncStorage
-- **UI** : expo-linear-gradient, @expo/vector-icons (Ionicons)
+| Couche | Technologies |
+|--------|--------------|
+| **Framework** | React 19, React Native 0.81, Expo SDK 54 |
+| **Langage** | TypeScript (strict) |
+| **Routing** | Expo Router (file-based, onglets Todos / Settings) |
+| **Backend** | Convex (queries, mutations, sync temps réel) |
+| **i18n** | expo-localization, i18n-js (clés dans `locales/`) |
+| **UI** | expo-linear-gradient, @expo/vector-icons (Ionicons), react-native-reanimated |
+
+---
 
 ## Prérequis
 
-- Node.js 18+
-- npm
-- Un compte [Convex](https://www.convex.dev/) avec un projet configuré
+- **Node.js** 18+
+- **npm**
+- Compte [Convex](https://www.convex.dev/) avec un déploiement (dev/production)
+- (Optionnel) Compte [Expo](https://expo.dev) pour EAS Build
+
+---
 
 ## Installation
 
 ```bash
-# Cloner le repository
+# Cloner le dépôt
 git clone <url-du-repo>
+cd todo-app-rn
 
-# Installer les dépendances
+# Dépendances
 npm install
+```
 
-# Configurer Convex — créer un fichier .env.local avec :
-# EXPO_PUBLIC_CONVEX_URL=<votre-url-convex>
+### Variables d'environnement
 
-# Lancer le backend Convex
+Créer un fichier **`.env.local`** à la racine (ne pas le commiter) :
+
+```env
+CONVEX_DEPLOYMENT=dev:nom-de-votre-deployment
+EXPO_PUBLIC_CONVEX_URL=https://nom-de-votre-deployment.region.convex.cloud
+EXPO_PUBLIC_CONVEX_SITE_URL=https://nom-de-votre-deployment.region.convex.site
+```
+
+### Lancer l'app en local
+
+```bash
+# Terminal 1 : backend Convex
 npx convex dev
 
-# Dans un autre terminal, lancer l'app
+# Terminal 2 : app Expo
 npm start
 ```
 
-## Scripts disponibles
+Puis ouvrir dans Expo Go ou un émulateur (Android / iOS).
 
-- `npm start` — Démarre le serveur de développement Expo
-- `npm run android` — Lance sur Android
-- `npm run ios` — Lance sur iOS
-- `npm run web` — Lance sur le web
-- `npm run lint` — Vérifie le code avec ESLint
+---
+
+## Scripts
+
+| Commande | Description |
+|----------|-------------|
+| `npm start` | Serveur de développement Expo |
+| `npm run android` | Lancer sur Android |
+| `npm run ios` | Lancer sur iOS |
+| `npm run web` | Lancer en mode web |
+| `npm run lint` | Vérification ESLint |
+
+---
 
 ## Structure du projet
 
 ```
 todo-app-rn/
-├── app/                    # Écrans (Expo Router, file-based routing)
-│   ├── _layout.tsx         # Layout racine (ConvexProvider + ThemeProvider)
+├── app/
+│   ├── _layout.tsx          # Racine : ConvexProvider, ThemeProvider, i18n
 │   └── (tabs)/
-│       ├── _layout.tsx     # Layout des onglets (Todos / Settings)
-│       ├── index.tsx       # Écran principal — liste des tâches
-│       └── settings.tsx    # Écran paramètres (stats, préférences, danger zone)
-├── components/             # Composants réutilisables
-│   ├── Header.tsx          # En-tête avec progression
-│   ├── TodoInput.tsx       # Champ d'ajout de tâche
-│   ├── EmptyState.tsx      # État vide de la liste
-│   ├── LoadingSpinner.tsx  # Indicateur de chargement
-│   ├── ProgressStats.tsx   # Statistiques (total, complétées, actives)
-│   ├── Preferences.tsx     # Préférences (thème clair/sombre)
-│   └── DangerZone.tsx      # Suppression de toutes les tâches
-├── convex/                 # Backend Convex
-│   ├── schema.ts           # Schéma de la base de données (table todos)
-│   └── todos.ts            # Queries & mutations (CRUD + clearAll)
+│       ├── _layout.tsx      # Onglets (Todos / Settings)
+│       ├── index.tsx        # Liste des tâches
+│       └── settings.tsx     # Paramètres
+├── components/
+│   ├── Header.tsx           # En-tête + progression
+│   ├── TodoInput.tsx        # Saisie nouvelle tâche
+│   ├── EmptyState.tsx       # État vide
+│   ├── LoadingSpinner.tsx   # Chargement
+│   ├── ProgressStats.tsx    # Stats (total, complétées, actives)
+│   ├── Preferences.tsx     # Préférences (thème, etc.)
+│   └── DangerZone.tsx       # Réinitialisation complète
+├── convex/
+│   ├── schema.ts            # Schéma (table todos)
+│   └── todos.ts             # Queries & mutations
 ├── hooks/
-│   └── useTheme.tsx        # Hook + Provider pour le thème
-├── assets/                 # Images et styles
-└── package.json
+│   └── useTheme.tsx         # Thème clair/sombre
+├── lib/
+│   └── i18n.ts              # Config i18n (expo-localization + i18n-js)
+├── locales/
+│   ├── en.json              # Chaînes anglaises
+│   └── fr.json              # Chaînes françaises
+├── assets/                  # Images, styles
+├── app.json                 # Config Expo (plugins, locales, build)
+├── eas.json                 # Profils EAS Build (preview, production)
+└── ENV_EAS_COMMANDES.md     # Commandes EAS pour variables d'environnement
 ```
+
+---
+
+## Internationalisation (FR / EN)
+
+L'app utilise la langue de l'appareil (ou la langue par app sur iOS/Android).  
+Traductions dans **`locales/en.json`** et **`locales/fr.json`** ; chargement dans **`lib/i18n.ts`**.  
+Le plugin **expo-localization** dans `app.json` déclare les locales supportées (`en`, `fr`) pour le sélecteur de langue système.
+
+---
+
+## Build et déploiement (EAS)
+
+Les profils **preview** (APK) et **production** (AAB) sont reliés aux *environments* EAS pour injecter les variables (ex. `EXPO_PUBLIC_CONVEX_URL`) au build.
+
+- **Création des variables** : voir **[ENV_EAS_COMMANDES.md](./ENV_EAS_COMMANDES.md)** (commandes `eas env:create` et commande de build).
+- **Build APK (preview)** : `eas build --profile preview --platform android`
+- **Build AAB (production)** : `eas build --profile production --platform android`
+
+---
 
 ## Contact
 

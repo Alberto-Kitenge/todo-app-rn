@@ -6,6 +6,7 @@ import TodoInput from "@/components/TodoInput";
 import { api } from "@/convex/_generated/api";
 import { Doc, Id } from "@/convex/_generated/dataModel";
 import useTheme from "@/hooks/useTheme";
+import { t } from "@/lib/i18n";
 import { Ionicons } from "@expo/vector-icons";
 import { useMutation, useQuery } from "convex/react";
 import { LinearGradient } from "expo-linear-gradient";
@@ -44,15 +45,15 @@ export default function Index() {
       await toggleTodo({ id });
     } catch (error) {
       console.error("Error toggling todo:", error);
-      Alert.alert("Error", "Failed to toggle todo");
+      Alert.alert(t("common.error"), t("errors.toggleTodo"));
     }
   };
 
   const handleDeleteTodo = async (id: Id<"todos">) => {
-    Alert.alert("Delete Todo", "Are you sure you want to delete this todo?", [
-      { text: "Cancel", style: "cancel" },
+    Alert.alert(t("delete.title"), t("delete.message"), [
+      { text: t("edit.cancel"), style: "cancel" },
       {
-        text: "Delete",
+        text: t("delete.confirm"),
         style: "destructive",
         onPress: () => deleteTodo({ id }),
       },
@@ -72,7 +73,7 @@ export default function Index() {
         setEditText("");
       } catch (error) {
         console.error("Error updating todo:", error);
-        Alert.alert("Error", "Failed to update todo");
+        Alert.alert(t("common.error"), t("errors.updateTodo"));
       }
     }
   };
@@ -127,7 +128,7 @@ export default function Index() {
                 onChangeText={setEditText}
                 autoFocus
                 multiline
-                placeholder="Edit your todo..."
+                placeholder={t("edit.placeholder")}
                 placeholderTextColor={colors.textMuted}
               />
 
@@ -138,7 +139,7 @@ export default function Index() {
                     style={homeStyles.editButton}
                   >
                     <Ionicons name="checkmark" size={16} color="#fff" />
-                    <Text style={homeStyles.editButtonText}>Save</Text>
+                    <Text style={homeStyles.editButtonText}>{t("edit.save")}</Text>
                   </LinearGradient>
                 </TouchableOpacity>
 
@@ -151,7 +152,7 @@ export default function Index() {
                     style={homeStyles.editButton}
                   >
                     <Ionicons name="close" size={16} color="#fff" />
-                    <Text style={homeStyles.editButtonText}>Cancel</Text>
+                    <Text style={homeStyles.editButtonText}>{t("edit.cancel")}</Text>
                   </LinearGradient>
                 </TouchableOpacity>
               </View>

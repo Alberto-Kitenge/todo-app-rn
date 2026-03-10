@@ -1,5 +1,6 @@
 import { createHomeStyles } from "@/assets/styles/home.styles";
 import useTheme from "@/hooks/useTheme";
+import { t } from "@/lib/i18n";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { Text, View } from "react-native";
@@ -17,10 +18,8 @@ const EmptyState = () => {
       >
         <Ionicons name="clipboard-outline" size={60} color={colors.textMuted} />
       </LinearGradient>
-      <Text style={homeStyles.emptyText}>No todos yet!</Text>
-      <Text style={homeStyles.emptySubtext}>
-        Add your first todo above to get started
-      </Text>
+      <Text style={homeStyles.emptyText}>{t("emptyState.title")}</Text>
+      <Text style={homeStyles.emptySubtext}>{t("emptyState.subtitle")}</Text>
     </View>
   );
 };

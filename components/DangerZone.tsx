@@ -1,6 +1,7 @@
 import { createSettingsStyles } from "@/assets/styles/settings.styles";
 import { api } from "@/convex/_generated/api";
 import useTheme from "@/hooks/useTheme";
+import { t } from "@/lib/i18n";
 import { Ionicons } from "@expo/vector-icons";
 import { useMutation } from "convex/react";
 import { LinearGradient } from "expo-linear-gradient";
@@ -14,23 +15,23 @@ const DangerZone = () => {
 
   const handleResetApp = async () => {
     Alert.alert(
-      "Reset App",
-      "⚠️ This will delete All your todos permanently. This action cannot be undone.",
+      t("dangerZone.resetAlertTitle"),
+      t("dangerZone.resetAlertMessage"),
       [
-        { text: "Cancel", style: "cancel" },
+        { text: t("dangerZone.cancel"), style: "cancel" },
         {
-          text: "Delete All",
+          text: t("dangerZone.deleteAll"),
           style: "destructive",
           onPress: async () => {
             try {
               const result = await clearAllTodos();
               Alert.alert(
-                "App Reset",
-                `Successfully deleted ${result.deletedCount} todo${result.deletedCount === 1 ? "" : "s"}. Your app has been reset.`,
+                t("dangerZone.appResetTitle"),
+                t("dangerZone.appResetMessage", { count: result.deletedCount }),
               );
             } catch (error) {
               console.error("Error deleting all todos", error);
-              Alert.alert("Error", "Failed to reset the app.");
+              Alert.alert(t("common.error"), t("errors.resetApp"));
             }
           },
         },
@@ -43,7 +44,7 @@ const DangerZone = () => {
       colors={colors.gradients.surface}
       style={settingsStyles.section}
     >
-      <Text style={settingsStyles.sectionTitleDanger}>DangerZone</Text>
+      <Text style={settingsStyles.sectionTitleDanger}>{t("dangerZone.title")}</Text>
 
       <TouchableOpacity
         style={[settingsStyles.actionButton, { borderBottomWidth: 0 }]}
@@ -58,7 +59,7 @@ const DangerZone = () => {
             <Ionicons name="trash" size={18} color="#fff" />
           </LinearGradient>
 
-          <Text style={settingsStyles.actionTextDanger}>Reset App</Text>
+          <Text style={settingsStyles.actionTextDanger}>{t("dangerZone.resetApp")}</Text>
         </View>
 
         <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />

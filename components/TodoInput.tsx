@@ -1,6 +1,7 @@
 import { createHomeStyles } from "@/assets/styles/home.styles";
 import { api } from "@/convex/_generated/api";
 import useTheme from "@/hooks/useTheme";
+import { t } from "@/lib/i18n";
 import { Ionicons } from "@expo/vector-icons";
 import { useMutation } from "convex/react";
 import { LinearGradient } from "expo-linear-gradient";
@@ -21,7 +22,7 @@ const TodoInput = () => {
         setNewTodo("");
       } catch (error) {
         console.log("Error adding a todo", error);
-        Alert.alert("Error", "Failed to add todo");
+        Alert.alert(t("common.error"), t("errors.addTodo"));
       }
     }
   };
@@ -31,7 +32,7 @@ const TodoInput = () => {
       <View style={homeStyles.inputWrapper}>
         <TextInput
           style={homeStyles.input}
-          placeholder="What needs to be done?"
+          placeholder={t("todoInput.placeholder")}
           value={newTodo}
           onChangeText={setNewTodo}
           onSubmitEditing={handleAddTodo}

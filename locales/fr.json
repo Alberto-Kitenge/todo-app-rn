@@ -1,0 +1,61 @@
+{
+  "common": {
+    "error": "Erreur"
+  },
+  "tabs": {
+    "todos": "Tâches",
+    "settings": "Paramètres"
+  },
+  "header": {
+    "title": "Tâches du jour 👀",
+    "completedOf": "{{completed}} sur {{total}} terminées"
+  },
+  "todoInput": {
+    "placeholder": "Qu'est-ce qu'il reste à faire ?"
+  },
+  "emptyState": {
+    "title": "Aucune tâche pour l'instant !",
+    "subtitle": "Ajoutez votre première tâche ci-dessus pour commencer"
+  },
+  "loading": {
+    "message": "Chargement de vos tâches..."
+  },
+  "progressStats": {
+    "title": "Statistiques",
+    "totalTodos": "Total des tâches",
+    "completed": "Terminées",
+    "active": "En cours"
+  },
+  "preferences": {
+    "title": "Préférences",
+    "darkMode": "Mode sombre",
+    "notifications": "Notifications",
+    "autoSync": "Synchronisation auto"
+  },
+  "dangerZone": {
+    "title": "Zone dangereuse",
+    "resetApp": "Réinitialiser l'app",
+    "resetAlertTitle": "Réinitialiser l'app",
+    "resetAlertMessage": "⚠️ Toutes vos tâches seront définitivement supprimées. Cette action est irréversible.",
+    "cancel": "Annuler",
+    "deleteAll": "Tout supprimer",
+    "appResetTitle": "App réinitialisée",
+    "appResetMessage": "{{count}} tâche(s) supprimée(s). L'application a été réinitialisée."
+  },
+  "edit": {
+    "placeholder": "Modifier votre tâche...",
+    "save": "Enregistrer",
+    "cancel": "Annuler"
+  },
+  "delete": {
+    "title": "Supprimer la tâche",
+    "message": "Voulez-vous vraiment supprimer cette tâche ?",
+    "confirm": "Supprimer"
+  },
+  "errors": {
+    "addTodo": "Impossible d'ajouter la tâche",
+    "toggleTodo": "Impossible de modifier la tâche",
+    "updateTodo": "Impossible de mettre à jour la tâche",
+    "resetApp": "Impossible de réinitialiser l'application."
+  }
+}

@@ -1,6 +1,7 @@
 import { createSettingsStyles } from "@/assets/styles/settings.styles";
 import { api } from "@/convex/_generated/api";
 import useTheme from "@/hooks/useTheme";
+import { t } from "@/lib/i18n";
 import { Ionicons } from "@expo/vector-icons";
 import { useQuery } from "convex/react";
 import { LinearGradient } from "expo-linear-gradient";
@@ -22,7 +23,7 @@ const ProgressStats = () => {
       colors={colors.gradients.surface}
       style={settingsStyles.section}
     >
-      <Text style={settingsStyles.sectionTitle}>Progress Stats</Text>
+      <Text style={settingsStyles.sectionTitle}>{t("progressStats.title")}</Text>
 
       <View style={settingsStyles.statsContainer}>
         {/* TOTAL TODOS */}
@@ -41,7 +42,7 @@ const ProgressStats = () => {
 
           <View>
             <Text style={settingsStyles.statNumber}>{totalTodos}</Text>
-            <Text style={settingsStyles.statLabel}>Total Todos</Text>
+            <Text style={settingsStyles.statLabel}>{t("progressStats.totalTodos")}</Text>
           </View>
         </LinearGradient>
 
@@ -61,7 +62,7 @@ const ProgressStats = () => {
 
           <View>
             <Text style={settingsStyles.statNumber}>{completedTodos}</Text>
-            <Text style={settingsStyles.statLabel}>Completed</Text>
+            <Text style={settingsStyles.statLabel}>{t("progressStats.completed")}</Text>
           </View>
         </LinearGradient>
 
@@ -81,7 +82,7 @@ const ProgressStats = () => {
 
           <View>
             <Text style={settingsStyles.statNumber}>{activeTodos}</Text>
-            <Text style={settingsStyles.statLabel}>Active</Text>
+            <Text style={settingsStyles.statLabel}>{t("progressStats.active")}</Text>
           </View>
         </LinearGradient>
       </View>

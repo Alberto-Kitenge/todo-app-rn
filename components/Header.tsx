@@ -1,6 +1,7 @@
 import { createHomeStyles } from "@/assets/styles/home.styles";
 import { api } from "@/convex/_generated/api";
 import useTheme from "@/hooks/useTheme";
+import { t } from "@/lib/i18n";
 import { Ionicons } from "@expo/vector-icons";
 import { useQuery } from "convex/react";
 import { LinearGradient } from "expo-linear-gradient";
@@ -30,9 +31,12 @@ const Header = () => {
         </LinearGradient>
 
         <View style={homeStyles.titleTextContainer}>
-          <Text style={homeStyles.title}>Today&apos;s Tasks 👀</Text>
+          <Text style={homeStyles.title}>{t("header.title")}</Text>
           <Text style={homeStyles.subtitle}>
-            {completedCount} of {totalCount} completed
+            {t("header.completedOf", {
+              completed: completedCount,
+              total: totalCount,
+            })}
           </Text>
         </View>
       </View>

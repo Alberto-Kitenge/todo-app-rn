@@ -1,0 +1,61 @@
+{
+  "common": {
+    "error": "Error"
+  },
+  "tabs": {
+    "todos": "Todos",
+    "settings": "Settings"
+  },
+  "header": {
+    "title": "Today&apos;s Tasks 👀",
+    "completedOf": "{{completed}} of {{total}} completed"
+  },
+  "todoInput": {
+    "placeholder": "What needs to be done?"
+  },
+  "emptyState": {
+    "title": "No todos yet!",
+    "subtitle": "Add your first todo above to get started"
+  },
+  "loading": {
+    "message": "Loading your todos..."
+  },
+  "progressStats": {
+    "title": "Progress Stats",
+    "totalTodos": "Total Todos",
+    "completed": "Completed",
+    "active": "Active"
+  },
+  "preferences": {
+    "title": "Preferences",
+    "darkMode": "Dark Mode",
+    "notifications": "Notifications",
+    "autoSync": "Auto Sync"
+  },
+  "dangerZone": {
+    "title": "DangerZone",
+    "resetApp": "Reset App",
+    "resetAlertTitle": "Reset App",
+    "resetAlertMessage": "⚠️ This will delete All your todos permanently. This action cannot be undone.",
+    "cancel": "Cancel",
+    "deleteAll": "Delete All",
+    "appResetTitle": "App Reset",
+    "appResetMessage": "Successfully deleted {{count}} todo(s). Your app has been reset."
+  },
+  "edit": {
+    "placeholder": "Edit your todo...",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "delete": {
+    "title": "Delete Todo",
+    "message": "Are you sure you want to delete this todo?",
+    "confirm": "Delete"
+  },
+  "errors": {
+    "addTodo": "Failed to add todo",
+    "toggleTodo": "Failed to toggle todo",
+    "updateTodo": "Failed to update todo",
+    "resetApp": "Failed to reset the app."
+  }
+}

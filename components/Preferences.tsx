@@ -1,5 +1,6 @@
 import { createSettingsStyles } from "@/assets/styles/settings.styles";
 import useTheme from "@/hooks/useTheme";
+import { t } from "@/lib/i18n";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useState } from "react";
@@ -17,7 +18,7 @@ const Preferences = () => {
       colors={colors.gradients.surface}
       style={settingsStyles.section}
     >
-      <Text style={settingsStyles.sectionTitle}>Preferences</Text>
+      <Text style={settingsStyles.sectionTitle}>{t("preferences.title")}</Text>
 
       {/* DARK MODE */}
       <View style={settingsStyles.settingItem}>
@@ -29,7 +30,7 @@ const Preferences = () => {
             <Ionicons name="moon" size={18} color="#fff" />
           </LinearGradient>
 
-          <Text style={settingsStyles.settingText}>Dark Mode</Text>
+          <Text style={settingsStyles.settingText}>{t("preferences.darkMode")}</Text>
         </View>
 
         <Switch
@@ -51,7 +52,7 @@ const Preferences = () => {
             <Ionicons name="notifications" size={18} color="#fff" />
           </LinearGradient>
 
-          <Text style={settingsStyles.settingText}>Notifications</Text>
+          <Text style={settingsStyles.settingText}>{t("preferences.notifications")}</Text>
         </View>
 
         <Switch
@@ -75,7 +76,7 @@ const Preferences = () => {
             <Ionicons name="sync" size={18} color="#fff" />
           </LinearGradient>
 
-          <Text style={settingsStyles.settingText}>Auto Sync</Text>
+          <Text style={settingsStyles.settingText}>{t("preferences.autoSync")}</Text>
         </View>
 
         <Switch

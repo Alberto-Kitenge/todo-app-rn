@@ -15,7 +15,7 @@ const TabsLayout = () => {
           backgroundColor: colors.surface,
           borderWidth: 1,
           borderTopColor: colors.border,
-          height: 120,
+          height: 100,
           paddingBottom: 50,
           paddingTop: 10,
         },

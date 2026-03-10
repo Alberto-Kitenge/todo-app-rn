@@ -1,0 +1,81 @@
+# =====================
+# Dependencies
+# =====================
+node_modules/
+
+# =====================
+# Expo
+# =====================
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Generated native folders (Expo prebuild)
+/ios/
+/android/
+
+# =====================
+# Convex
+# =====================
+convex/_generated/
+
+# =====================
+# Environment variables
+# =====================
+.env
+.env.*
+.env*.local
+
+# =====================
+# Native / Signing
+# =====================
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+*.keystore
+
+# =====================
+# Metro bundler
+# =====================
+.metro-health-check*
+
+# =====================
+# TypeScript
+# =====================
+*.tsbuildinfo
+
+# =====================
+# Debug logs
+# =====================
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# =====================
+# OS files
+# =====================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# =====================
+# IDEs & editors
+# =====================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# =====================
+# Misc
+# =====================
+app-example/
+*.log

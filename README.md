@@ -1,120 +1,90 @@
-# Portfolio - Alberto Kitenge
+# Todo App RN
 
-Portfolio personnel moderne et responsive développé avec React, TypeScript et Tailwind CSS. Présente mes projets, compétences et informations de contact avec support multilingue (FR/EN).
+Application mobile de gestion de tâches (Todo) développée avec React Native, Expo et Convex comme backend temps réel. Supporte les thèmes clair/sombre avec persistance locale.
 
-## ✨ Fonctionnalités
+## Fonctionnalités
 
-- 🌐 **Multilingue** : Support français/anglais avec changement instantané
-- 📱 **Responsive** : Design adaptatif pour tous les écrans
-- ⚡ **Performance** : Build optimisé avec Vite
-- 🎨 **UI Moderne** : Interface élégante avec Tailwind CSS et DaisyUI
-- 🔄 **Gestion d'état** : Context API pour le changement de langue global
-- 🎯 **TypeScript** : Code typé pour plus de robustesse
+- **CRUD complet** : Ajouter, modifier, supprimer et cocher des tâches
+- **Backend temps réel** : Synchronisation instantanée via Convex
+- **Thème clair/sombre** : Basculement avec persistance via AsyncStorage
+- **Barre de progression** : Suivi visuel des tâches complétées
+- **Statistiques** : Vue détaillée (total, complétées, actives) dans les paramètres
+- **Zone de danger** : Suppression de toutes les tâches en un clic
+- **UI moderne** : Dégradés (LinearGradient), icônes Ionicons, animations
 
-## 🚀 Démarrage rapide
+## Stack technique
 
-### Prérequis
+- **Framework** : React Native 0.81 + Expo SDK 54
+- **Langage** : TypeScript (strict)
+- **Routing** : Expo Router (file-based, tabs)
+- **Backend** : Convex (base de données temps réel, queries & mutations)
+- **Thème** : Context API + AsyncStorage
+- **UI** : expo-linear-gradient, @expo/vector-icons (Ionicons)
+
+## Prérequis
 
 - Node.js 18+
-- npm ou yarn
+- npm
+- Un compte [Convex](https://www.convex.dev/) avec un projet configuré
 
-### Installation
+## Installation
 
 ```bash
 # Cloner le repository
-git clone https://github.com/Alberto-Kitenge/portfolio-ktg.git
+git clone <url-du-repo>
 
 # Installer les dépendances
 npm install
 
-# Lancer le serveur de développement
-npm run dev
+# Configurer Convex — créer un fichier .env.local avec :
+# EXPO_PUBLIC_CONVEX_URL=<votre-url-convex>
+
+# Lancer le backend Convex
+npx convex dev
+
+# Dans un autre terminal, lancer l'app
+npm start
 ```
 
-Le site sera accessible sur `http://localhost:5173`
+## Scripts disponibles
 
-## 📦 Scripts disponibles
+- `npm start` — Démarre le serveur de développement Expo
+- `npm run android` — Lance sur Android
+- `npm run ios` — Lance sur iOS
+- `npm run web` — Lance sur le web
+- `npm run lint` — Vérifie le code avec ESLint
 
-```bash
-npm run dev      # Démarre le serveur de développement
-npm run build    # Build de production
-npm run preview  # Prévisualise le build
-npm run lint     # Vérifie le code avec ESLint
-```
-
-## 🛠️ Stack technique
-
-- **Framework** : React 19 avec TypeScript
-- **Build Tool** : Vite 7
-- **Styling** : Tailwind CSS v4 + DaisyUI
-- **Icons** : Lucide React
-- **Linting** : ESLint avec TypeScript
-
-## 📁 Structure du projet
+## Structure du projet
 
 ```
-src/
-├── components/        # Composants React
-│   ├── Navbar.tsx    # Navigation avec sélecteur de langue
-│   ├── Home.tsx      # Section hero
-│   ├── Projects.tsx  # Grille de projets
-│   ├── Skills.tsx    # Compétences techniques
-│   ├── Contact.tsx   # Informations de contact
-│   └── Footer.tsx    # Pied de page
-├── contexts/         # Contextes React
-│   ├── LanguageContext.ts
-│   └── LanguageProvider.tsx
-├── hooks/            # Hooks personnalisés
-│   └── useLanguageContext.ts
-├── data/             # Données du portfolio
-│   ├── identity.ts   # Informations personnelles
-│   ├── projects.ts   # Liste des projets
-│   ├── skills.ts     # Compétences techniques
-│   └── pages.ts      # Configuration des pages
-├── i18n/             # Traductions FR/EN
-│   └── translations.ts
-└── assets/           # Images et ressources
+todo-app-rn/
+├── app/                    # Écrans (Expo Router, file-based routing)
+│   ├── _layout.tsx         # Layout racine (ConvexProvider + ThemeProvider)
+│   └── (tabs)/
+│       ├── _layout.tsx     # Layout des onglets (Todos / Settings)
+│       ├── index.tsx       # Écran principal — liste des tâches
+│       └── settings.tsx    # Écran paramètres (stats, préférences, danger zone)
+├── components/             # Composants réutilisables
+│   ├── Header.tsx          # En-tête avec progression
+│   ├── TodoInput.tsx       # Champ d'ajout de tâche
+│   ├── EmptyState.tsx      # État vide de la liste
+│   ├── LoadingSpinner.tsx  # Indicateur de chargement
+│   ├── ProgressStats.tsx   # Statistiques (total, complétées, actives)
+│   ├── Preferences.tsx     # Préférences (thème clair/sombre)
+│   └── DangerZone.tsx      # Suppression de toutes les tâches
+├── convex/                 # Backend Convex
+│   ├── schema.ts           # Schéma de la base de données (table todos)
+│   └── todos.ts            # Queries & mutations (CRUD + clearAll)
+├── hooks/
+│   └── useTheme.tsx        # Hook + Provider pour le thème
+├── assets/                 # Images et styles
+└── package.json
 ```
 
-## 🎨 Personnalisation
-
-Pour personnaliser ce portfolio avec vos propres données, consultez le fichier [CUSTOMIZATION.md](./CUSTOMIZATION.md) qui contient un guide détaillé.
-
-### Étapes principales :
-
-1. Modifiez vos informations dans `src/data/identity.ts`
-2. Ajoutez vos projets dans `src/data/projects.ts`
-3. Mettez à jour vos compétences dans `src/data/skills.ts`
-4. Personnalisez les traductions dans `src/i18n/translations.ts`
-5. Remplacez les images dans `src/assets/`
-
-## 🌐 Déploiement
-
-Le projet est configuré pour être déployé sur :
-
-- **Vercel** (recommandé) : `vercel.json` inclus
-- **Netlify** : `netlify.toml` inclus
-- **GitHub Pages** ou autres hébergeurs statiques
-
-```bash
-# Build de production
-npm run build
-
-# Le dossier dist/ contient les fichiers à déployer
-```
-
-## 📄 Licence
-
-Ce projet est open source et disponible sous licence MIT. Voir le fichier [LICENSE](LICENSE) pour plus de détails.
-
-## 📧 Contact
+## Contact
 
 **Alberto Kitenge**
 
 - Email : kitengewalberto@gmail.com
 - LinkedIn : [alberto-kitenge](https://www.linkedin.com/in/alberto-kitenge-6446a0274)
 - GitHub : [@Alberto-Kitenge](https://github.com/Alberto-Kitenge)
-
----
-
-Développé avec ❤️ par Alberto Kitenge
